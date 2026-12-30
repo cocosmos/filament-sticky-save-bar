@@ -2,6 +2,14 @@
 
 All notable changes to `filament-sticky-save-bar` will be documented in this file.
 
+## [1.1.6](https://github.com/cocosmos/filament-sticky-save-bar/compare/v1.1.5...v1.1.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* show the bar when closed modals are in the DOM ([ff51941](https://github.com/cocosmos/filament-sticky-save-bar/commit/ff519410f437a7ca92a5e3dde314a4d9466ec24a))
+* show the bar when closed modals are in the DOM ([d3e4f77](https://github.com/cocosmos/filament-sticky-save-bar/commit/d3e4f776e3cc2f25e5009a9a71c91041dff59392)), refs [#17](https://github.com/cocosmos/filament-sticky-save-bar/issues/17)
+
 ## [1.1.5](https://github.com/cocosmos/filament-sticky-save-bar/compare/v1.1.4...v1.1.5) (2026-12-30)
 
 
