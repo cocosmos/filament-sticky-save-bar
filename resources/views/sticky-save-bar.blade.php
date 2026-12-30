@@ -160,6 +160,7 @@ window.__stickySaveBar = function (showOn, position) {
         _dirtyHandler: null,
         _externalHandler: null,
         _submitHandler: null,
+        _modalHandler: null,
         _commitUnsub: null,
         _savePending: false,
         _baseline: null,
@@ -331,6 +332,15 @@ window.__stickySaveBar = function (showOn, position) {
                 });
             }
 
+            // Modals often open or close after a Livewire round trip, so
+            // re-check visibility on Filament's modal events. Wait a tick for
+            // Alpine to apply the `fi-modal-open` class first.
+            this._modalHandler = () => setTimeout(() => this._updateVisibility());
+
+            ['x-modal-opened', 'modal-closed', 'close-modal-quietly'].forEach((evt) => {
+                window.addEventListener(evt, this._modalHandler);
+            });
+
             this._setupObserver();
             this._setupMainCtnObserver();
         },
@@ -417,8 +427,16 @@ window.__stickySaveBar = function (showOn, position) {
         },
 
         _setupObserver() {
-            // Filament v5 renders the schema actions container with class fi-sc-actions.
+            // Anchor to the row holding the form's own submit button. Other schema
+            // Actions components also render .fi-sc-actions, so the first one on
+            // the page is not necessarily the Save row.
+            const submitButton = Array.from(this._form.querySelectorAll('button[type="submit"]'))
+                .filter((button) => ! button.closest('.fi-modal'))
+                .pop();
+
             const target =
+                submitButton?.closest('.fi-sc-actions') ||
+                submitButton ||
                 document.querySelector('.fi-sc-actions') ||
                 document.querySelector('form[wire\\:submit] button[type="submit"]');
 
@@ -452,8 +470,9 @@ window.__stickySaveBar = function (showOn, position) {
                     ? this.isDirty
                     : this.buttonsOffscreen && this.isDirty;
 
-            // Never overlay an open modal.
-            const modalOpen = !! document.querySelector('.fi-modal-window');
+            // Never overlay an open modal. Filament keeps closed modals in the DOM
+            // (e.g. the database notifications slide-over), so match open ones only.
+            const modalOpen = !! document.querySelector('.fi-modal-open .fi-modal-window');
 
             this.visible = shouldShow && ! modalOpen;
         },
@@ -485,6 +504,13 @@ window.__stickySaveBar = function (showOn, position) {
                 window.removeEventListener('sticky-save-bar:check', this._externalHandler);
                 window.removeEventListener('sticky-save-bar:reset', this._externalHandler);
                 this._externalHandler = null;
+            }
+
+            if (this._modalHandler) {
+                ['x-modal-opened', 'modal-closed', 'close-modal-quietly'].forEach((evt) => {
+                    window.removeEventListener(evt, this._modalHandler);
+                });
+                this._modalHandler = null;
             }
 
             if (this._form && this._submitHandler) {
