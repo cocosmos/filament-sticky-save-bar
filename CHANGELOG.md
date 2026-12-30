@@ -2,6 +2,20 @@
 
 All notable changes to `filament-sticky-save-bar` will be documented in this file.
 
+## [1.1.5](https://github.com/cocosmos/filament-sticky-save-bar/compare/v1.1.4...v1.1.5) (2026-12-30)
+
+
+### Bug Fixes
+
+* keep the top bar on screen when the page resizes while scrolled ([58467a6](https://github.com/cocosmos/filament-sticky-save-bar/commit/58467a61bd432bbe86130931ea15cd1c9f02e518))
+* keep the top bar on screen when the page resizes while scrolled ([ce877f5](https://github.com/cocosmos/filament-sticky-save-bar/commit/ce877f5ca72b66e005867a39674618aa85533b02))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.4 ([52c37cd](https://github.com/cocosmos/filament-sticky-save-bar/commit/52c37cdf206a1b48370c3958c1de2bf16b070c5f))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.4 ([efbba90](https://github.com/cocosmos/filament-sticky-save-bar/commit/efbba90e185183646d178e511099e815370bd417))
+
 ## [1.1.4](https://github.com/cocosmos/filament-sticky-save-bar/compare/v1.1.3...v1.1.4) (2026-08-08)
 
 
